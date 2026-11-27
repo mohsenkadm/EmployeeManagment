@@ -1,0 +1,72 @@
+<UserControl x:Class="EmployeeManagment.Views.AdminsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             mc:Ignorable="d" 
+             d:DesignHeight="700" d:DesignWidth="1100"
+             FlowDirection="RightToLeft" Background="{DynamicResource BgBrush}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" CanContentScroll="False"><Grid Margin="4" MinWidth="960">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Style="{StaticResource ModernCard}" Padding="22" Margin="0,0,0,16">
+            <DockPanel LastChildFill="True">
+                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="إضافة مدير" Style="{StaticResource SuccessButton}" Click="AddAdmin_Click"/>
+                </StackPanel>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="إدارة المديرين والصلاحيات" Style="{StaticResource PageTitle}"/>
+                    <TextBlock Text="إدارة المستخدمين وصلاحيات الوصول والعمليات" Style="{StaticResource PageSubtitle}"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Border Grid.Row="1" Style="{StaticResource ModernCard}" Padding="15">
+            <DataGrid x:Name="AdminsDataGrid"
+                      Style="{StaticResource ModernDataGrid}"
+                      AutoGenerateColumns="False"
+                      CanUserAddRows="False"
+                      IsReadOnly="True"
+                      HeadersVisibility="Column"
+                      SelectionMode="Single"
+                      RowHeight="45">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="اسم المستخدم" Binding="{Binding Username}" Width="120"/>
+                    <DataGridTextColumn Header="الاسم الكامل" Binding="{Binding FullName}" Width="*" MinWidth="150"/>
+                    <DataGridCheckBoxColumn Header="الموظفين" Binding="{Binding CanAccessEmployees}" Width="80"/>
+                    <DataGridCheckBoxColumn Header="الحضور" Binding="{Binding CanAccessAttendance}" Width="80"/>
+                    <DataGridCheckBoxColumn Header="القروض" Binding="{Binding CanAccessLoans}" Width="80"/>
+                    <DataGridCheckBoxColumn Header="الإجازات" Binding="{Binding CanAccessLeaves}" Width="80"/>
+                    <DataGridCheckBoxColumn Header="المكافآت" Binding="{Binding CanAccessRewards}" Width="80"/>
+                    <DataGridCheckBoxColumn Header="التقارير" Binding="{Binding CanAccessReports}" Width="80"/>
+                    <DataGridCheckBoxColumn Header="المديرين" Binding="{Binding CanManageAdmins}" Width="80"/>
+                    <DataGridCheckBoxColumn Header="نشط" Binding="{Binding IsActive}" Width="70"/>
+                    <DataGridTemplateColumn Header="الإجراءات" Width="200">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <Button Content="تعديل"
+                                            Style="{StaticResource MaterialDesignRaisedButton}"
+                                            Padding="12,4" MinHeight="32" Height="32" FontSize="13"
+                                            Margin="5,0"
+                                            Click="EditAdmin_Click"
+                                            Tag="{Binding}"/>
+                                    <Button Content="حذف"
+                                            Style="{StaticResource DangerButton}"
+                                            Padding="12,4" MinHeight="32" Height="32" FontSize="13"
+                                            Margin="5,0"
+                                            Click="DeleteAdmin_Click"
+                                            Tag="{Binding}"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</ScrollViewer></UserControl>
