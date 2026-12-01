@@ -12,10 +12,12 @@ namespace EmployeeManagment.API.Controllers;
 public class AttendanceController : ControllerBase
 {
     private readonly IAttendanceService _attendance;
+    private readonly IAttendanceRecalculationService _recalculation;
 
-    public AttendanceController(IAttendanceService attendance)
+    public AttendanceController(IAttendanceService attendance, IAttendanceRecalculationService recalculation)
     {
         _attendance = attendance;
+        _recalculation = recalculation;
     }
 
     /// <summary>Daily roster for a date with present/absent/late stats.</summary>
@@ -87,5 +89,19 @@ public class AttendanceController : ControllerBase
     public async Task<ActionResult<BulkAttendanceResultDto>> BulkMark([FromBody] BulkMarkRequest request, CancellationToken cancellationToken)
     {
         return Ok(await _attendance.BulkMarkAsync(request, cancellationToken));
+    }
+
+    /// <summary>
+    /// Recompute late deductions and overtime bonuses for attendance rows
+    /// using current settings and late-tier rules (real IQD amounts).
+    /// </summary>
+    [HttpPost("recalculate")]
+    [Authorize(Policy = AppPermissions.EditAttendance)]
+    public async Task<ActionResult<AttendanceRecalculationResult>> Recalculate(
+        [FromQuery] DateTime? from,
+        [FromQuery] DateTime? to,
+        CancellationToken cancellationToken)
+    {
+        return Ok(await _recalculation.RecalculateAsync(from, to, cancellationToken));
     }
 }

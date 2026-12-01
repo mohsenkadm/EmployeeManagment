@@ -27,6 +27,8 @@ public static class DependencyInjection
 
         services.AddScoped<IPointsService, PointsService>();
         services.AddScoped<ISettingsService, SettingsService>();
+        services.AddScoped<IAttendanceRecalculationService, AttendanceRecalculationService>();
+        services.AddScoped<FinancialAmountNormalizer>();
         services.AddScoped<IAttendanceService, AttendanceService>();
         services.AddScoped<ILeaveService, LeaveService>();
         // LoanService is also resolved by its concrete type: PayrollService shares its scoped instance/context

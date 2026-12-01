@@ -3,6 +3,7 @@ using EmployeeManagment.API.Middleware;
 using EmployeeManagment.Application.Common.Permissions;
 using EmployeeManagment.Infrastructure;
 using EmployeeManagment.Infrastructure.Persistence;
+using EmployeeManagment.Infrastructure.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -101,6 +102,9 @@ try
         Log.Information("Applying database migrations...");
         await db.Database.MigrateAsync();
         Log.Information("Database migrations applied successfully.");
+
+        var amountNormalizer = scope.ServiceProvider.GetRequiredService<FinancialAmountNormalizer>();
+        await amountNormalizer.EnsureRealIqScaleAsync();
     }
 
     app.UseMiddleware<ExceptionHandlingMiddleware>();

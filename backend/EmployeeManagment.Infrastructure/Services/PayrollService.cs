@@ -15,13 +15,20 @@ public class PayrollService : IPayrollService
     private readonly ICurrentUserService _currentUser;
     private readonly IAuditService _audit;
     private readonly LoanService _loanService;
+    private readonly IAttendanceRecalculationService _attendanceRecalculation;
 
-    public PayrollService(AppDbContext context, ICurrentUserService currentUser, IAuditService audit, LoanService loanService)
+    public PayrollService(
+        AppDbContext context,
+        ICurrentUserService currentUser,
+        IAuditService audit,
+        LoanService loanService,
+        IAttendanceRecalculationService attendanceRecalculation)
     {
         _context = context;
         _currentUser = currentUser;
         _audit = audit;
         _loanService = loanService;
+        _attendanceRecalculation = attendanceRecalculation;
     }
 
     // ---------------------------------------------------------------- preview
@@ -44,6 +51,9 @@ public class PayrollService : IPayrollService
 
     private async Task<List<PayrollPreviewItemDto>> BuildPreviewAsync(PayrollPeriodType periodType, DateTime periodStart, DateTime periodEnd, CancellationToken cancellationToken)
     {
+        // Always recompute late/overtime from current settings before payroll math
+        await _attendanceRecalculation.RecalculateAsync(periodStart, periodEnd, cancellationToken);
+
         var salaryType = periodType == PayrollPeriodType.Weekly ? SalaryType.Weekly : SalaryType.Monthly;
         var loanType = periodType == PayrollPeriodType.Weekly ? LoanType.Weekly : LoanType.Monthly;
 

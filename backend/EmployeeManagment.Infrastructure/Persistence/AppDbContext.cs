@@ -206,8 +206,8 @@ public class AppDbContext : DbContext, IAppDbContext
                 WorkStartTime = new TimeSpan(7, 0, 0),
                 WorkEndTime = new TimeSpan(15, 0, 0),
                 LateGraceMinutes = 15,
-                DefaultLateDeductionAmount = 5m,
-                DefaultOvertimeHourAmount = 5m,
+                DefaultLateDeductionAmount = 5000m,
+                DefaultOvertimeHourAmount = 5000m,
                 OvertimeGraceMinutes = 40,
                 PointPrice = 1000m,
                 UpdatedAt = new DateTime(2024, 1, 1)
@@ -215,17 +215,18 @@ public class AppDbContext : DbContext, IAppDbContext
         );
 
         modelBuilder.Entity<LateDeductionRule>().HasData(
-            new LateDeductionRule { RuleId = 1, FromMinutes = 1, ToMinutes = 60, DeductionAmount = 5m, SortOrder = 1, IsActive = true },
-            new LateDeductionRule { RuleId = 2, FromMinutes = 61, ToMinutes = 120, DeductionAmount = 10m, SortOrder = 2, IsActive = true },
-            new LateDeductionRule { RuleId = 3, FromMinutes = 121, ToMinutes = 180, DeductionAmount = 15m, SortOrder = 3, IsActive = true },
-            new LateDeductionRule { RuleId = 4, FromMinutes = 181, ToMinutes = null, DeductionAmount = 20m, SortOrder = 4, IsActive = true }
+            new LateDeductionRule { RuleId = 1, FromMinutes = 1, ToMinutes = 60, DeductionAmount = 5000m, SortOrder = 1, IsActive = true },
+            new LateDeductionRule { RuleId = 2, FromMinutes = 61, ToMinutes = 120, DeductionAmount = 10000m, SortOrder = 2, IsActive = true },
+            new LateDeductionRule { RuleId = 3, FromMinutes = 121, ToMinutes = 180, DeductionAmount = 15000m, SortOrder = 3, IsActive = true },
+            new LateDeductionRule { RuleId = 4, FromMinutes = 181, ToMinutes = null, DeductionAmount = 20000m, SortOrder = 4, IsActive = true }
         );
 
         modelBuilder.Entity<PointTypeDefinition>().HasData(
             new PointTypeDefinition { PointTypeId = 1, Name = "حضور يومي", Description = "نقطة تلقائية لكل يوم حضور", DefaultValue = 1, Effect = PointEffect.Add, Category = PointCategory.Positive, IsActive = true },
             new PointTypeDefinition { PointTypeId = 2, Name = "تقدير العمل", Description = "نقاط تقدير الأداء", DefaultValue = 5, Effect = PointEffect.Add, Category = PointCategory.Positive, IsActive = true },
             new PointTypeDefinition { PointTypeId = 3, Name = "عقوبة", Description = "خصم نقاط عقوبة", DefaultValue = 1, Effect = PointEffect.Subtract, Category = PointCategory.Penalty, IsActive = true },
-            new PointTypeDefinition { PointTypeId = 4, Name = "نقاط إدارية", Description = "نقاط خاصة بالإداريين", DefaultValue = 1, Effect = PointEffect.Add, Category = PointCategory.Administrative, IsActive = true }
+            new PointTypeDefinition { PointTypeId = 4, Name = "نقاط إدارية", Description = "نقاط خاصة بالإداريين", DefaultValue = 1, Effect = PointEffect.Add, Category = PointCategory.Administrative, IsActive = true },
+            new PointTypeDefinition { PointTypeId = 5, Name = "الصلاة والصيام", Description = "نقاط تقييم الصلاة والصيام", DefaultValue = 1, Effect = PointEffect.Add, Category = PointCategory.Positive, IsActive = true }
         );
 
         modelBuilder.Entity<PointPriceHistory>().HasData(

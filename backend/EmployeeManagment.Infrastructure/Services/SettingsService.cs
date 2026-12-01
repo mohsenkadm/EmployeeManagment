@@ -14,12 +14,18 @@ public class SettingsService : ISettingsService
     private readonly AppDbContext _context;
     private readonly ICurrentUserService _currentUser;
     private readonly IAuditService _audit;
+    private readonly IAttendanceRecalculationService _attendanceRecalculation;
 
-    public SettingsService(AppDbContext context, ICurrentUserService currentUser, IAuditService audit)
+    public SettingsService(
+        AppDbContext context,
+        ICurrentUserService currentUser,
+        IAuditService audit,
+        IAttendanceRecalculationService attendanceRecalculation)
     {
         _context = context;
         _currentUser = currentUser;
         _audit = audit;
+        _attendanceRecalculation = attendanceRecalculation;
     }
 
     public async Task<SystemSettingsDto> GetAsync(CancellationToken cancellationToken = default)
@@ -76,7 +82,9 @@ public class SettingsService : ISettingsService
         }
 
         await _context.SaveChangesAsync(cancellationToken);
-        await _audit.LogAsync("Update", "SystemSettings", 1, "تحديث إعدادات النظام");
+        // Keep stored attendance money fields aligned with the new rates
+        await _attendanceRecalculation.RecalculateAsync(cancellationToken: cancellationToken);
+        await _audit.LogAsync("Update", "SystemSettings", 1, "تحديث إعدادات النظام وإعادة احتساب الحضور");
         return ToDto(existing);
     }
 
@@ -121,7 +129,8 @@ public class SettingsService : ISettingsService
             throw;
         }
 
-        await _audit.LogAsync("Update", "LateDeductionRule", null, "تحديث قواعد خصم التأخير");
+        await _attendanceRecalculation.RecalculateAsync(cancellationToken: cancellationToken);
+        await _audit.LogAsync("Update", "LateDeductionRule", null, "تحديث قواعد خصم التأخير وإعادة احتساب الحضور");
         return await GetLateRulesAsync(cancellationToken);
     }
 

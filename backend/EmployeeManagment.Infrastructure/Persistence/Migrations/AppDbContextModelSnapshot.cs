@@ -423,7 +423,7 @@ namespace EmployeeManagment.Infrastructure.Persistence.Migrations
                         new
                         {
                             RuleId = 1,
-                            DeductionAmount = 5m,
+                            DeductionAmount = 5000m,
                             FromMinutes = 1,
                             IsActive = true,
                             SortOrder = 1,
@@ -432,7 +432,7 @@ namespace EmployeeManagment.Infrastructure.Persistence.Migrations
                         new
                         {
                             RuleId = 2,
-                            DeductionAmount = 10m,
+                            DeductionAmount = 10000m,
                             FromMinutes = 61,
                             IsActive = true,
                             SortOrder = 2,
@@ -441,7 +441,7 @@ namespace EmployeeManagment.Infrastructure.Persistence.Migrations
                         new
                         {
                             RuleId = 3,
-                            DeductionAmount = 15m,
+                            DeductionAmount = 15000m,
                             FromMinutes = 121,
                             IsActive = true,
                             SortOrder = 3,
@@ -450,7 +450,7 @@ namespace EmployeeManagment.Infrastructure.Persistence.Migrations
                         new
                         {
                             RuleId = 4,
-                            DeductionAmount = 20m,
+                            DeductionAmount = 20000m,
                             FromMinutes = 181,
                             IsActive = true,
                             SortOrder = 4
@@ -877,6 +877,16 @@ namespace EmployeeManagment.Infrastructure.Persistence.Migrations
                             Effect = 0,
                             IsActive = true,
                             Name = "نقاط إدارية"
+                        },
+                        new
+                        {
+                            PointTypeId = 5,
+                            Category = 0,
+                            DefaultValue = 1,
+                            Description = "نقاط تقييم الصلاة والصيام",
+                            Effect = 0,
+                            IsActive = true,
+                            Name = "الصلاة والصيام"
                         });
                 });
 
@@ -982,8 +992,8 @@ namespace EmployeeManagment.Infrastructure.Persistence.Migrations
                         new
                         {
                             SettingsId = 1,
-                            DefaultLateDeductionAmount = 5m,
-                            DefaultOvertimeHourAmount = 5m,
+                            DefaultLateDeductionAmount = 5000m,
+                            DefaultOvertimeHourAmount = 5000m,
                             LateGraceMinutes = 15,
                             OvertimeGraceMinutes = 40,
                             PointPrice = 1000m,
